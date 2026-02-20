@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompraCerta - Conectando você ao comércio local</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🛒 CompraCerta</h1>
+                </div>
+                <nav class="nav">
+                    <a href="#home" class="nav-link active">Início</a>
+                    <a href="#produtos" class="nav-link">Produtos</a>
+                    <a href="#lojas" class="nav-link">Lojas</a>
+                    <a href="#fila" class="nav-link">Fila Online</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title">Organize suas compras com facilidade</h2>
+                    <p class="hero-subtitle">Conecte-se ao comércio local, evite esquecimentos e economize tempo</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="scrollToSection('produtos')">
+                            Ver Produtos
+                        </button>
+                        <button class="btn btn-secondary" onclick="scrollToSection('lojas')">
+                            Encontrar Lojas
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="produtos" class="section">
+            <div class="container">
+                <h2 class="section-title">Produtos Favoritos</h2>
+                <p class="section-description">Cadastre seus produtos usados com frequência para não esquecer</p>
+                
+                <div class="add-product">
+                    <input type="text" id="productName" placeholder="Nome do produto" class="input">
+                    <input type="text" id="productCategory" placeholder="Categoria" class="input">
+                    <input type="number" id="productQuantity" placeholder="Quantidade mínima" class="input small">
+                    <button class="btn btn-success" onclick="addProduct()">
+                        + Adicionar Produto
+                    </button>
+                </div>
+
+                <div id="productsList" class="products-list"></div>
+            </div>
+        </section>
+
+        <section id="lojas" class="section section-alt">
+            <div class="container">
+                <h2 class="section-title">Lojas Favoritas</h2>
+                <p class="section-description">Cadastre as lojas do bairro e receba alertas de abertura</p>
+                
+                <div class="add-store">
+                    <input type="text" id="storeName" placeholder="Nome da loja" class="input">
+                    <input type="text" id="storeAddress" placeholder="Endereço" class="input">
+                    <input type="text" id="storePhone" placeholder="Telefone" class="input">
+                    <select id="storeStatus" class="input">
+                        <option value="aberto">Aberto</option>
+                        <option value="fechado">Fechado</option>
+                    </select>
+                    <button class="btn btn-success" onclick="addStore()">
+                        + Adicionar Loja
+                    </button>
+                </div>
+
+                <div id="storesList" class="stores-list"></div>
+            </div>
+        </section>
+
+        <section id="fila" class="section">
+            <div class="container">
+                <h2 class="section-title">Fila Online / Retirada Rápida</h2>
+                <p class="section-description">Reserve produtos e retire sem filas</p>
+                
+                <div class="queue-system">
+                    <div class="queue-info">
+                        <h3>Minha Fila</h3>
+                        <p id="queuePosition">Posição: 0</p>
+                        <p id="queueWaitTime">Tempo estimado: 0 minutos</p>
+                    </div>
+
+                    <div class="queue-actions">
+                        <select id="queueStore" class="input">
+                            <option value="">Selecione uma loja</option>
+                        </select>
+                        <input type="text" id="queueProduct" placeholder="Produto para reservar" class="input">
+                        <input type="number" id="queueQuantity" placeholder="Quantidade" class="input small">
+                        <button class="btn btn-primary" onclick="joinQueue()">
+                            Entrar na Fila
+                        </button>
+                        <button class="btn btn-danger" onclick="leaveQueue()" id="leaveQueueBtn" disabled>
+                            Sair da Fila
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 CompraCerta. Todos os direitos reservados.</p>
+            <p>Facilitando a rotina das pessoas e fortalecendo o comércio local</p>
+        </div>
+    </footer>
+
+    <div id="notification" class="notification hidden"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
